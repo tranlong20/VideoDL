@@ -1,0 +1,56 @@
+{
+  "name": "videodl",
+  "version": "3.2.1",
+  "private": true,
+  "description": "VideoDL - local video & media downloader extension.",
+  "directories": {
+    "test": "test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "adm-zip": "^0.6.1",
+    "chai": "^4.5.0",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
+    "mocha": "^10.8.2",
+    "nyc": "^18.0.0",
+    "prettier": "^3.4.1",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "scripts": {
+    "test": "mocha",
+    "coverage": "nyc mocha",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm run coverage && npm run build",
+    "dev": "webpack --mode development",
+    "build": "webpack --mode production",
+    "watch": "webpack --watch",
+    "package": "npm run build && node scripts/package.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tranlong20/VideoDL.git"
+  },
+  "keywords": [
+    "video",
+    "download video",
+    "video url",
+    "save video",
+    "chrome extension",
+    "browser extension"
+  ],
+  "author": "tranlong20",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bugs": {
+    "url": "https://github.com/tranlong20/VideoDL/issues"
+  },
+  "homepage": "https://github.com/tranlong20/VideoDL"
+}

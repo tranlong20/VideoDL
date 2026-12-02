@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "VideoDL",
+  "short_name": "VideoDL",
+  "default_locale": "en",
+  "version": "3.2.1",
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "VideoDL",
+    "default_popup": "main.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Open VideoDL"
+    }
+  },
+  "offline_enabled": true,
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "description": "VideoDL - local video & media downloader",
+  "web_accessible_resources": [
+    {
+      "resources": ["css/*", "js/*", "dist/*", "images/*", "bs/*", "tested-urls.txt"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "permissions": ["activeTab", "storage", "scripting", "downloads", "contextMenus", "webRequest", "declarativeNetRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "js/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["js/background.js"]
+    }
+  ]
+}
